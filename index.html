@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    @keyframes twinkle { 0%,100% { opacity: 0.25; } 50% { opacity: 1; } }
+    @keyframes floaty { 0%,100% { transform: translateY(0px) rotate(-2deg); } 50% { transform: translateY(-18px) rotate(2deg); } }
+    @keyframes driftClouds { 0% { transform: translateX(0); } 100% { transform: translateX(-120px); } }
+    @keyframes blink { 0%,45%,55%,100% { opacity: 1; } 48%,52% { opacity: 0; } }
+    @keyframes scanline { 0% { transform: translateY(-100%); } 100% { transform: translateY(100%); } }
+    @keyframes pulseGlow { 0%,100% { box-shadow: 0 0 0 0 rgba(232,121,59,0.55); } 50% { box-shadow: 0 0 0 14px rgba(232,121,59,0); } }
+    @keyframes pulseDot { 0%,100% { box-shadow: 0 0 0 0 rgba(232,121,59,0.5), 0 0 0 4px #0d0f14; } 50% { box-shadow: 0 0 0 8px rgba(232,121,59,0), 0 0 0 4px #0d0f14; } }
+    @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    @keyframes caret { 0%,50% { opacity: 1; } 51%,100% { opacity: 0; } }
+    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    body { margin: 0; background: #0d0f14; font-family: 'Space Grotesk', sans-serif; }
+    ::selection { background: #E8793B; color: #0d0f14; }
+    * { box-sizing: border-box; }
+  </style>
+</helmet>
+
+<div style="background:#0d0f14; color:#f4ede4; overflow-x:hidden; position:relative;">
+
+  <!-- NAV -->
+  <div style="position:fixed; top:0; left:0; right:0; z-index:100; display:flex; align-items:center; justify-content:space-between; padding:16px 32px; background:rgba(13,15,20,0.7); backdrop-filter:blur(10px); border-bottom:1px solid rgba(232,121,59,0.18);">
+    <div style="display:flex; align-items:center; gap:10px;">
+      <img src="assets/headcrab-mascot.png" alt="HEADCRAB" style="width:36px; height:36px; object-fit:cover; border-radius:10px; border:1.5px solid #E8793B;">
+      <span style="font-weight:700; font-size:18px; letter-spacing:0.5px;">$CLAUDEVIRUS</span>
+    </div>
+    <div style="display:flex; align-items:center; gap:22px;">
+      <a href="#story" style="color:#c9bfae; text-decoration:none; font-size:14px; font-weight:500; transition:color 0.2s;" style-hover="{&quot;color&quot;:&quot;#E8793B&quot;}">Story</a>
+      <a href="#terminal" style="color:#c9bfae; text-decoration:none; font-size:14px; font-weight:500; transition:color 0.2s;" style-hover="{&quot;color&quot;:&quot;#E8793B&quot;}">Terminal</a>
+      <a href="#buy" style="color:#c9bfae; text-decoration:none; font-size:14px; font-weight:500; transition:color 0.2s;" style-hover="{&quot;color&quot;:&quot;#E8793B&quot;}">How to buy</a>
+      <a href="#roadmap" style="color:#c9bfae; text-decoration:none; font-size:14px; font-weight:500; transition:color 0.2s;" style-hover="{&quot;color&quot;:&quot;#E8793B&quot;}">Roadmap</a>
+      <div style="display:flex; gap:10px;">
+        <a href="#" title="Telegram" style="width:34px; height:34px; border-radius:50%; background:rgba(232,121,59,0.12); border:1px solid rgba(232,121,59,0.35); display:flex; align-items:center; justify-content:center; text-decoration:none; color:#E8793B; transition:transform 0.2s, background 0.2s;" style-hover="{&quot;transform&quot;:&quot;scale(1.15) rotate(-8deg)&quot;,&quot;background&quot;:&quot;rgba(232,121,59,0.28)&quot;}">✈</a>
+        <a href="#" title="X" style="width:34px; height:34px; border-radius:50%; background:rgba(232,121,59,0.12); border:1px solid rgba(232,121,59,0.35); display:flex; align-items:center; justify-content:center; text-decoration:none; color:#E8793B; font-weight:700; font-size:14px; transition:transform 0.2s, background 0.2s;" style-hover="{&quot;transform&quot;:&quot;scale(1.15) rotate(-8deg)&quot;,&quot;background&quot;:&quot;rgba(232,121,59,0.28)&quot;}">𝕏</a>
+        <a href="#" title="Dexscreener" style="width:34px; height:34px; border-radius:50%; background:rgba(232,121,59,0.12); border:1px solid rgba(232,121,59,0.35); display:flex; align-items:center; justify-content:center; text-decoration:none; color:#E8793B; font-size:15px; transition:transform 0.2s, background 0.2s;" style-hover="{&quot;transform&quot;:&quot;scale(1.15) rotate(-8deg)&quot;,&quot;background&quot;:&quot;rgba(232,121,59,0.28)&quot;}">📈</a>
+      </div>
+      <a href="{{ buyLink }}" style="background:#E8793B; color:#0d0f14; padding:10px 22px; border-radius:100px; font-weight:700; font-size:14px; text-decoration:none; animation: pulseGlow 2.2s infinite; transition:transform 0.2s;" style-hover="{&quot;transform&quot;:&quot;scale(1.08)&quot;}">BUY</a>
+    </div>
+  </div>
+
+  <!-- HERO / HEADER with animated CSS parallax bg -->
+  <div ref="{{ heroRef }}" onmousemove="{{ onHeroMouseMove }}" style="position:relative; height:100vh; min-height:680px; display:flex; flex-direction:column; align-items:center; justify-content:center; overflow:hidden; background:radial-gradient(ellipse at 50% 30%, #1a1f2b 0%, #0d0f14 70%);">
+
+    <!-- stars -->
+    <div style="position:absolute; inset:-10%; background-image: radial-gradient(2px 2px at 10% 20%, #fff 60%, transparent), radial-gradient(2px 2px at 80% 10%, #fff 60%, transparent), radial-gradient(1.5px 1.5px at 30% 50%, #fff 60%, transparent), radial-gradient(2px 2px at 60% 25%, #fff 60%, transparent), radial-gradient(1.5px 1.5px at 90% 60%, #fff 60%, transparent), radial-gradient(1.5px 1.5px at 20% 80%, #fff 60%, transparent), radial-gradient(2px 2px at 45% 70%, #fff 60%, transparent), radial-gradient(1.5px 1.5px at 70% 85%, #fff 60%, transparent); animation: twinkle 3.5s ease-in-out infinite; opacity:0.7; transform: {{ starsTransform }};"></div>
+
+    <!-- pixel moon -->
+    <div style="position:absolute; top:12%; right:12%; width:100px; height:100px; filter: drop-shadow(0 0 30px rgba(230,230,240,0.3)); transform: {{ moonTransform }};">
+      <div style="position:absolute; width:100px; height:100px; background:#dcdce2; clip-path: polygon(30% 0%,70% 0%,100% 30%,100% 70%,70% 100%,30% 100%,0% 70%,0% 30%); image-rendering:pixelated;"></div>
+      <div style="position:absolute; width:78px; height:78px; top:-8px; left:30px; background:#0d0f14; clip-path: polygon(30% 0%,70% 0%,100% 30%,100% 70%,70% 100%,30% 100%,0% 70%,0% 30%);"></div>
+    </div>
+
+    <!-- pixel clouds (parallax drift) -->
+    <div style="position:absolute; bottom:28%; left:0; width:240%; transform: {{ cloudsTransform }};">
+      <div style="display:flex; gap:180px; opacity:0.35; animation: driftClouds 26s linear infinite;">
+        <div style="width:130px; height:36px; background:#3a4258; clip-path: polygon(0% 100%, 0% 60%, 20% 60%, 20% 30%, 55% 30%, 55% 60%, 100% 60%, 100% 100%);"></div>
+        <div style="width:100px; height:28px; background:#3a4258; clip-path: polygon(0% 100%, 0% 60%, 25% 60%, 25% 20%, 60% 20%, 60% 60%, 100% 60%, 100% 100%);"></div>
+        <div style="width:130px; height:36px; background:#3a4258; clip-path: polygon(0% 100%, 0% 60%, 20% 60%, 20% 30%, 55% 30%, 55% 60%, 100% 60%, 100% 100%);"></div>
+        <div style="width:100px; height:28px; background:#3a4258; clip-path: polygon(0% 100%, 0% 60%, 25% 60%, 25% 20%, 60% 20%, 60% 60%, 100% 60%, 100% 100%);"></div>
+      </div>
+    </div>
+
+    <!-- ambient orange glow -->
+    <div style="position:absolute; bottom:-10%; left:50%; width:900px; height:500px; background:radial-gradient(ellipse, rgba(232,121,59,0.28) 0%, transparent 70%); pointer-events:none; transform: {{ glowTransform }};"></div>
+
+    <!-- content -->
+    <div style="position:relative; z-index:2; display:flex; flex-direction:column; align-items:center; text-align:center; padding:0 20px; transform: {{ contentTransform }};">
+      <div style="transform: {{ mascotTransform }};">
+        <img src="assets/headcrab-mascot.png" alt="Headcrab" style="width:170px; height:170px; object-fit:cover; border-radius:32px; border:3px solid #E8793B; box-shadow:0 20px 60px rgba(232,121,59,0.35); animation: floaty 4.5s ease-in-out infinite; margin-bottom:28px;">
+      </div>
+      <div style="font-family:'JetBrains Mono', monospace; color:#E8793B; font-size:15px; letter-spacing:3px; text-transform:uppercase; margin-bottom:14px;"></div>
+      <div style="font-size:clamp(52px,9vw,108px); font-weight:700; line-height:0.95; letter-spacing:-2px; margin-bottom:10px;">$CLAUDEVIRUS</div>
+      <div style="font-size:clamp(16px,2vw,22px); color:#c9bfae; max-width:600px; margin-bottom:34px; font-weight:500;">An ordinary developer. An ordinary Friday. Then a headcrab jumped on his head — and now he writes all the code.</div>
+
+      <div style="display:flex; align-items:center; gap:14px; background:rgba(255,255,255,0.05); border:1px solid rgba(232,121,59,0.3); border-radius:100px; padding:10px 10px 10px 22px; margin-bottom:26px;">
+        <span style="font-family:'JetBrains Mono', monospace; font-size:14px; color:#c9bfae;">CA:</span>
+        <span style="font-family:'JetBrains Mono', monospace; font-size:14px; color:#f4ede4;">{{ shortCA }}</span>
+        <button onclick="{{ copyCA }}" style="background:{{ copyBg }}; color:#0d0f14; border:none; padding:9px 18px; border-radius:100px; font-weight:700; font-size:13px; cursor:pointer; font-family:'Space Grotesk',sans-serif; transition:background 0.2s;">{{ copyLabel }}</button>
+      </div>
+
+      <div style="display:flex; gap:16px; flex-wrap:wrap; justify-content:center;">
+        <a href="{{ buyLink }}" style="background:#E8793B; color:#0d0f14; padding:16px 40px; border-radius:100px; font-weight:700; font-size:18px; text-decoration:none; animation: pulseGlow 2.2s infinite; transition:transform 0.25s;" style-hover="{&quot;transform&quot;:&quot;scale(1.06) translateY(-2px)&quot;}">BUY $CLAUDEVIRUS</a>
+        <a href="#story" style="background:transparent; color:#f4ede4; padding:16px 30px; border-radius:100px; font-weight:600; font-size:16px; text-decoration:none; border:1.5px solid rgba(244,237,228,0.3); transition:background 0.25s, border-color 0.25s;" style-hover="{&quot;background&quot;:&quot;rgba(244,237,228,0.08)&quot;,&quot;borderColor&quot;:&quot;#E8793B&quot;}">Read the story ↓</a>
+      </div>
+    </div>
+
+    <div style="position:absolute; bottom:24px; left:50%; transform:translateX(-50%); color:#77706488; font-size:12px; letter-spacing:2px; text-transform:uppercase; z-index:2;">scroll</div>
+  </div>
+
+  <!-- MARQUEE -->
+  
+
+  <!-- STORY / COMIC -->
+  <div id="story" style="position:relative; padding:120px 24px; background:#12151c; overflow:hidden;">
+    <div style="position:absolute; top:-60px; right:-60px; width:300px; height:300px; background:radial-gradient(circle, rgba(232,121,59,0.12) 0%, transparent 70%); transform: {{ storyGlowTransform }};"></div>
+    <div style="max-width:1100px; margin:0 auto; text-align:center; position:relative; z-index:1; opacity: {{ revealStory }}; transform: translateY({{ revealStoryY }}px); transition: opacity 0.7s ease-out, transform 0.7s ease-out;" ref="{{ storyRef }}">
+      <div style="font-family:'JetBrains Mono',monospace; color:#E8793B; font-size:14px; letter-spacing:3px; text-transform:uppercase; margin-bottom:16px;">// origin story</div>
+      <div style="font-size:clamp(32px,5vw,54px); font-weight:700; margin-bottom:20px; letter-spacing:-1px;">How it happened</div>
+      <div style="color:#c9bfae; font-size:18px; max-width:640px; margin:0 auto 50px; line-height:1.6;">He was just debugging legacy code at 3am. The headcrab saw the loneliness, the == instead of ===, and decided: it was time to act.</div>
+      <img ref="{{ comicRef }}" src="assets/comic-strip.png" alt="Headcrab takeover comic" style="width:100%; max-width:1000px; border-radius:20px; border:1px solid rgba(232,121,59,0.25); box-shadow:0 30px 80px rgba(0,0,0,0.5); transform: {{ comicTransform }}; transition:box-shadow 0.3s;" style-hover="{&quot;boxShadow&quot;:&quot;0 30px 90px rgba(232,121,59,0.3)&quot;}">
+      <div style="display:flex; justify-content:space-between; max-width:1000px; margin:16px auto 0; font-family:'JetBrains Mono',monospace; color:#77706488; font-size:12px; padding:0 4px;">
+        <span>01. an ordinary tuesday</span><span>02. contact</span><span>03. merge conflict</span><span>04. headcrab.exe</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TERMINAL / INTERACTIVE CODE -->
+  <div id="terminal" style="padding:120px 24px; background:#0d0f14;">
+    <div style="max-width:900px; margin:0 auto; text-align:center; opacity: {{ revealTerminal }}; transform: translateY({{ revealTerminalY }}px); transition: opacity 0.7s ease-out, transform 0.7s ease-out;" ref="{{ terminalRef }}">
+      <div style="font-family:'JetBrains Mono',monospace; color:#E8793B; font-size:14px; letter-spacing:3px; text-transform:uppercase; margin-bottom:16px;">// try to type. you can't.</div>
+      <div style="font-size:clamp(28px,4.5vw,44px); font-weight:700; margin-bottom:16px; letter-spacing:-1px;">Now he writes the code for you</div>
+      <div style="color:#c9bfae; font-size:16px; margin-bottom:40px;">Click the field and type anything — the headcrab will hijack your keyboard.</div>
+
+      <div style="background:#1a1d24; border:1px solid rgba(232,121,59,0.3); border-radius:16px; overflow:hidden; box-shadow:0 30px 80px rgba(0,0,0,0.5); text-align:left;">
+        <div style="display:flex; align-items:center; gap:8px; padding:14px 18px; background:#12151c; border-bottom:1px solid rgba(232,121,59,0.15);">
+          <span style="width:12px; height:12px; border-radius:50%; background:#ff5f56;"></span>
+          <span style="width:12px; height:12px; border-radius:50%; background:#ffbd2e;"></span>
+          <span style="width:12px; height:12px; border-radius:50%; background:#27c93f;"></span>
+          <span style="font-family:'JetBrains Mono',monospace; color:#77706488; font-size:13px; margin-left:10px;">headcrab_takeover.js — possessed</span>
+        </div>
+        <div style="position:relative;">
+          <div tabindex="0" onkeydown="{{ onFakeType }}" style="height:340px; padding:22px 24px; overflow-y:auto; font-family:'JetBrains Mono',monospace; font-size:14.5px; line-height:1.7; color:#d7f9c1; cursor:text; outline:none; white-space:pre-wrap;">{{ terminalOutput }}<span style="display:inline-block; width:8px; height:16px; background:#E8793B; vertical-align:-2px; animation: caret 1s step-end infinite;"></span></div>
+          <div style="position:absolute; left:0; right:0; top:0; height:60px; background:linear-gradient(to bottom, rgba(232,121,59,0.12), transparent); animation: scanline 5s linear infinite; pointer-events:none;"></div>
+        </div>
+      </div>
+      <div style="margin-top:16px; font-family:'JetBrains Mono',monospace; color:#77706488; font-size:13px;">{{ keysPressed }} keystrokes absorbed • 0 bugs shipped</div>
+    </div>
+  </div>
+
+  <!-- HOW TO BUY -->
+  <div id="buy" style="padding:120px 24px; background:#12151c; position:relative; overflow:hidden;">
+    <div style="position:absolute; top:40%; left:-80px; width:260px; height:260px; background:radial-gradient(circle, rgba(232,121,59,0.1) 0%, transparent 70%); transform: {{ buyGlowTransform }};"></div>
+    <div style="max-width:1100px; margin:0 auto; position:relative; z-index:1; opacity: {{ revealBuy }}; transform: translateY({{ revealBuyY }}px); transition: opacity 0.7s ease-out, transform 0.7s ease-out;" ref="{{ buyRef }}">
+      <div style="text-align:center; margin-bottom:64px;">
+        <div style="font-family:'JetBrains Mono',monospace; color:#E8793B; font-size:14px; letter-spacing:3px; text-transform:uppercase; margin-bottom:16px;">// how to buy</div>
+        <div style="font-size:clamp(32px,5vw,54px); font-weight:700; letter-spacing:-1px;">4 steps to infection</div>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:24px;">
+        <sc-for list="{{ steps }}" as="step" hint-placeholder-count="4">
+          <div style="background:#1a1d24; border:1px solid rgba(232,121,59,0.2); border-radius:18px; padding:28px 22px; transition:transform 0.25s, border-color 0.25s, box-shadow 0.25s;" style-hover="{&quot;transform&quot;:&quot;translateY(-8px)&quot;,&quot;borderColor&quot;:&quot;rgba(232,121,59,0.6)&quot;,&quot;boxShadow&quot;:&quot;0 20px 40px rgba(0,0,0,0.35)&quot;}">
+            <div style="font-family:'JetBrains Mono',monospace; color:#E8793B; font-size:32px; font-weight:700; margin-bottom:14px;">{{ step.n }}</div>
+            <div style="font-size:18px; font-weight:700; margin-bottom:10px;">{{ step.title }}</div>
+            <div style="color:#c9bfae; font-size:14px; line-height:1.5;">{{ step.desc }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROADMAP -->
+  <div id="roadmap" style="padding:120px 24px; background:#0d0f14; position:relative; overflow:hidden;">
+    <div style="max-width:900px; margin:0 auto; opacity: {{ revealRoadmap }}; transform: translateY({{ revealRoadmapY }}px); transition: opacity 0.7s ease-out, transform 0.7s ease-out;" ref="{{ roadmapRef }}">
+      <div style="text-align:center; margin-bottom:70px;">
+        <div style="font-family:'JetBrains Mono',monospace; color:#E8793B; font-size:14px; letter-spacing:3px; text-transform:uppercase; margin-bottom:16px;">// mental roadmap</div>
+        <div style="font-size:clamp(32px,5vw,54px); font-weight:700; letter-spacing:-1px;">The meme takeover plan</div>
+      </div>
+      <div style="position:relative; padding-left:36px; border-left:2px dashed rgba(232,121,59,0.35);">
+        <sc-for list="{{ roadmap }}" as="phase" hint-placeholder-count="4">
+          <div style="position:relative; margin-bottom:48px;">
+            <div style="position:absolute; left:-45px; top:2px; width:18px; height:18px; border-radius:50%; background:#E8793B; animation: pulseDot 2.4s ease-in-out infinite;"></div>
+            <div style="font-family:'JetBrains Mono',monospace; color:#E8793B; font-size:13px; letter-spacing:2px; margin-bottom:6px;">{{ phase.phase }}</div>
+            <div style="font-size:20px; font-weight:700; margin-bottom:8px;">{{ phase.title }}</div>
+            <div style="color:#c9bfae; font-size:15px; line-height:1.6; max-width:560px;">{{ phase.desc }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div style="padding:60px 24px 40px; background:#12151c; border-top:1px solid rgba(232,121,59,0.15);">
+    <div style="max-width:1100px; margin:0 auto; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:24px;">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <img src="assets/headcrab-mascot.png" alt="" style="width:32px; height:32px; object-fit:cover; border-radius:8px; border:1.5px solid #E8793B;">
+        <span style="font-weight:700; font-size:16px;">$CLAUDEVIRUS</span>
+      </div>
+      <div style="display:flex; gap:14px;">
+        <a href="#" style="color:#c9bfae; text-decoration:none; font-size:14px;">Telegram</a>
+        <a href="#" style="color:#c9bfae; text-decoration:none; font-size:14px;">X</a>
+        <a href="#" style="color:#c9bfae; text-decoration:none; font-size:14px;">Dexscreener</a>
+      </div>
+      <div style="color:#77706488; font-size:13px; font-family:'JetBrains Mono',monospace;">Just a meme. He is watching. NFA.</div>
+    </div>
+  </div>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1440, &quot;height&quot;: 1000}, &quot;buyLink&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;#&quot;, &quot;tsType&quot;: &quot;string&quot;}, &quot;contractAddress&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;&quot;, &quot;tsType&quot;: &quot;string&quot;}}">
+const SNIPPET = `// headcrab.exe has entered the chat
+function possessDeveloper(dev) {
+  const headcrab = new Headcrab({ mood: "orange", chaos: true });
+  dev.brain.access = "revoked";
+  headcrab.attachTo(dev.head);
+  return headcrab;
+}
+
+async function refactorEverything(codebase) {
+  for (const file of codebase.files) {
+    file.bugs = [];
+    file.style = "opinionated";
+    file.comments += " // trust me\\n";
+  }
+  await codebase.commit("headcrab was here");
+  return "LGTM";
+}
+
+class Degen {
+  constructor() { this.hands = "diamond"; }
+  sell() { throw new Error("not financial advice, but also no"); }
+  hodl() { return Infinity; }
+}
+
+if (market.dip()) {
+  buyMore($CLAUDEVIRUS);
+} else {
+  buyMore($CLAUDEVIRUS); // same energy
+}
+
+console.log("gm. he controls the keyboard now.");
+`;
+
+class Component extends DCLogic {
+  state = {
+    copied: false,
+    terminalOutput: '',
+    typeIndex: 0,
+    keysPressed: 0,
+    typing: false,
+    scrollY: 0,
+    mouseX: 0,
+    mouseY: 0,
+    revealed: {},
+  };
+
+  heroRef = React.createRef();
+  comicRef = React.createRef();
+  storyRef = React.createRef();
+  terminalRef = React.createRef();
+  buyRef = React.createRef();
+  roadmapRef = React.createRef();
+
+  componentDidMount() {
+    this._onScroll = () => {
+      if (this._scrollTicking) return;
+      this._scrollTicking = true;
+      requestAnimationFrame(() => {
+        this.setState({ scrollY: window.scrollY });
+        this._scrollTicking = false;
+      });
+    };
+    window.addEventListener('scroll', this._onScroll, { passive: true });
+
+    const targets = [
+      ['story', this.storyRef],
+      ['terminal', this.terminalRef],
+      ['buy', this.buyRef],
+      ['roadmap', this.roadmapRef],
+    ];
+    this._observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const key = targets.find(([, ref]) => ref.current === entry.target)[0];
+          this.setState(s => ({ revealed: { ...s.revealed, [key]: true } }));
+        }
+      });
+    }, { threshold: 0.2 });
+    targets.forEach(([, ref]) => { if (ref.current) this._observer.observe(ref.current); });
+  }
+
+  componentWillUnmount() {
+    window.removeEventListener('scroll', this._onScroll);
+    if (this._observer) this._observer.disconnect();
+  }
+
+  onHeroMouseMove = (e) => {
+    const el = this.heroRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const mouseX = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+    const mouseY = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+    this.setState({ mouseX, mouseY });
+  };
+
+  onFakeType = (e) => {
+    e.preventDefault();
+    this.setState(s => ({ keysPressed: s.keysPressed + 1 }));
+    if (this._typing) return;
+    this._typing = true;
+    if (this.state.typeIndex >= SNIPPET.length) {
+      this.setState({ typeIndex: 0, terminalOutput: '' }, () => this._advance());
+    } else {
+      this._advance();
+    }
+  };
+
+  _advance = () => {
+    this.setState(s => {
+      if (s.typeIndex >= SNIPPET.length) {
+        this._typing = false;
+        return null;
+      }
+      const jump = 2 + Math.floor(Math.random() * 4);
+      const next = Math.min(s.typeIndex + jump, SNIPPET.length);
+      return { terminalOutput: SNIPPET.slice(0, next), typeIndex: next };
+    }, () => {
+      if (this._typing && this.state.typeIndex < SNIPPET.length) {
+        this._timer = setTimeout(this._advance, 14 + Math.random() * 20);
+      }
+    });
+  };
+
+  copyCA = () => {
+    const ca = this.props.contractAddress || '';
+    if (ca && navigator.clipboard) {
+      navigator.clipboard.writeText(ca).catch(() => {});
+    }
+    this.setState({ copied: true });
+    setTimeout(() => this.setState({ copied: false }), 1600);
+  };
+
+  renderVals() {
+    const ca = this.props.contractAddress || '';
+    const shortCA = ca ? (ca.length > 16 ? `${ca.slice(0, 6)}...${ca.slice(-6)}` : ca) : 'TBA — CA coming soon';
+    const { scrollY, mouseX, mouseY } = this.state;
+
+    const comicRect = this.comicRef.current ? this.comicRef.current.getBoundingClientRect() : null;
+    const comicProgress = comicRect ? Math.max(-1, Math.min(1, (window.innerHeight * 0.7 - comicRect.top) / (window.innerHeight * 0.9))) : 0;
+
+    const revealed = this.state.revealed || {};
+    return {
+      heroRef: this.heroRef,
+      comicRef: this.comicRef,
+      storyRef: this.storyRef,
+      terminalRef: this.terminalRef,
+      buyRef: this.buyRef,
+      roadmapRef: this.roadmapRef,
+      revealStory: revealed.story ? 1 : 0,
+      revealStoryY: revealed.story ? 0 : 28,
+      revealTerminal: revealed.terminal ? 1 : 0,
+      revealTerminalY: revealed.terminal ? 0 : 28,
+      revealBuy: revealed.buy ? 1 : 0,
+      revealBuyY: revealed.buy ? 0 : 28,
+      revealRoadmap: revealed.roadmap ? 1 : 0,
+      revealRoadmapY: revealed.roadmap ? 0 : 28,
+      onHeroMouseMove: this.onHeroMouseMove,
+      starsTransform: `translate3d(${mouseX * 8}px, ${scrollY * 0.12 + mouseY * 6}px, 0)`,
+      moonTransform: `translate3d(${mouseX * 18 - scrollY * 0.05}px, ${scrollY * 0.22 + mouseY * 12}px, 0)`,
+      cloudsTransform: `translate3d(${mouseX * 24}px, ${scrollY * 0.3}px, 0)`,
+      glowTransform: `translate3d(calc(-50% + ${mouseX * 14}px), ${scrollY * 0.15}px, 0)`,
+      contentTransform: `translate3d(0, ${scrollY * -0.18}px, 0)`,
+      mascotTransform: `translate3d(${mouseX * 14}px, ${mouseY * 10}px, 0)`,
+      storyGlowTransform: `translate3d(${scrollY * 0.04}px, ${-scrollY * 0.06}px, 0)`,
+      buyGlowTransform: `translate3d(${-scrollY * 0.03}px, 0, 0)`,
+      comicTransform: `translate3d(0, ${(1 - Math.max(0, Math.min(1, comicProgress))) * 40}px, 0)`,
+      buyLink: this.props.buyLink || '#',
+      shortCA,
+      copyCA: this.copyCA,
+      copyLabel: this.state.copied ? 'Copied ✓' : 'Copy',
+      copyBg: this.state.copied ? '#8fd19e' : '#E8793B',
+      onFakeType: this.onFakeType,
+      terminalOutput: this.state.terminalOutput || '// click here and start typing...\n',
+      keysPressed: this.state.keysPressed,
+      steps: [
+        { n: '01', title: 'Wallet', desc: 'Install Phantom/MetaMask and load a bit of SOL/ETH for gas.' },
+        { n: '02', title: 'DEX', desc: 'Head to Dexscreener or the exchange linked in the header.' },
+        { n: '03', title: 'Paste the CA', desc: 'Copy the contract with the button above and paste it into the swap.' },
+        { n: '04', title: 'BUY', desc: 'Swap into $CLAUDEVIRUS and let him take the wheel.' },
+      ],
+      roadmap: [
+        { phase: 'PHASE 0', title: 'Infection', desc: 'The headcrab jumps on his head. The developer loses control of the cursor.' },
+        { phase: 'PHASE 1', title: 'Symbiosis', desc: 'The code gets cleaner, the commits more confident. Nobody asks why.' },
+        { phase: 'PHASE 2', title: 'Listing', desc: 'The token hits the DEX. The headcrab posts the first tweet himself.' },
+        { phase: 'PHASE 3', title: 'Global merge', desc: 'Every developer gets their own headcrab. PR reviews are no longer needed.' },
+      ],
+    };
+  }
+}
+
+</script>
+</body>
+</html>
